@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --page-bg: #dfe0df;
+  --surface: #ececec;
+  --ink: #1e1e1e;
+  --muted: #6a6a6a;
+  --accent: #4a67eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+.page-wrap {
+  min-height: 100vh;
+  padding: 12px;
+}
+
+.site-shell {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.brand-mark {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  letter-spacing: 0.03em;
+  line-height: 0.9;
+}
+
+.brand-dot {
+  margin-left: 1px;
+  font-size: 0.36em;
+  color: #f8a00f;
+  vertical-align: super;
+}
+
+.headline-ink,
+.headline-accent {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.headline-ink {
+  color: #212121;
+}
+
+.headline-accent {
+  color: var(--accent);
+}
+
+.section-title {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  font-size: 3.2rem;
+  color: #222;
+  text-transform: uppercase;
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 15%, rgba(0, 0, 0, 0.75) 88%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.4), transparent 70%);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e2e2e2;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, #ffffff70, transparent);
+  animation: shimmer 1.3s infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.55s ease-out both;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .section-title {
+    font-size: 2.1rem;
+  }
+}
